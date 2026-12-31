@@ -1,0 +1,28 @@
+[Unit]
+Description=OMG Premium TV
+Requires=omg-db.service
+Wants=omg-warp.service
+After=omg-db.service omg-warp.service
+
+[Container]
+Image=ghcr.io/h1gor1/omg-premium-tv:38e0c99
+ContainerName=omg-addon
+Network=omg.network
+PublishPort=127.0.0.1:10000:10000
+Volume=omg-data.volume:/app/data
+Environment=PUBLIC_BASE_URL=https://iptv.higorlino.dev
+Environment=TIMEZONE=America/Sao_Paulo
+Environment=PYTHON_ENABLED=false
+Environment=OUTBOUND_PROXY=http://omg-warp:8080
+Environment=OUTBOUND_PROXY_REQUIRED=true
+Secret=omg-database-url,type=env,target=DATABASE_URL
+Secret=omg-admin-password,type=env,target=ADMIN_PASSWORD
+PodmanArgs=--memory=1g
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=240
+
+[Install]
+WantedBy=default.target

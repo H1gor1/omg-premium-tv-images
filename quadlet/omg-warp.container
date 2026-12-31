@@ -1,0 +1,17 @@
+[Unit]
+Description=Saida Cloudflare WARP do OMG Premium TV
+
+[Container]
+Image=ghcr.io/h1gor1/omg-warp:38e0c99
+ContainerName=omg-warp
+Network=omg.network
+Volume=omg-warp.volume:/data
+PodmanArgs=--memory=256m
+
+[Service]
+Restart=on-failure
+RestartSec=30s
+TimeoutStartSec=240
+
+[Install]
+WantedBy=default.target

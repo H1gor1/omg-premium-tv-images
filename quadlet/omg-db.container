@@ -1,0 +1,25 @@
+[Unit]
+Description=PostgreSQL do OMG Premium TV
+
+[Container]
+Image=docker.io/library/postgres:16-alpine
+ContainerName=omg-db
+Network=omg.network
+Volume=omg-db.volume:/var/lib/postgresql/data
+Environment=POSTGRES_USER=omg
+Environment=POSTGRES_DB=omg
+Secret=omg-db-password,type=env,target=POSTGRES_PASSWORD
+HealthCmd=pg_isready -h 127.0.0.1 -U omg -d omg
+HealthInterval=10s
+HealthTimeout=5s
+HealthStartPeriod=30s
+PodmanArgs=--memory=512m
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=240
+ExecStartPost=/usr/bin/timeout 90 /usr/bin/podman wait --condition=healthy omg-db
+
+[Install]
+WantedBy=default.target
