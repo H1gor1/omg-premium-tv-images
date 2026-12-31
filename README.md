@@ -15,3 +15,12 @@ Elas esperam os segredos `omg-db-password`, `omg-database-url` e `omg-admin-pass
 3. `systemctl --user daemon-reload && systemctl --user restart omg-warp omg-addon`
 
 Para voltar atrás, use a tag anterior. Faça antes um backup do banco, pois uma versão nova pode migrá-lo.
+
+## WARP que não conecta
+
+Alguns endpoints do WARP nem sempre completam o handshake, e insistir na mesma sessão não resolve. Por isso `omg-warp.container` se reinicia quando a saída está morta. O endpoint fica no volume e pode ser trocado:
+
+```bash
+podman exec omg-warp sed -i -E 's/^Endpoint *=.*/Endpoint = 188.114.97.1:2408/' /data/warp.conf
+systemctl --user restart omg-warp
+```
